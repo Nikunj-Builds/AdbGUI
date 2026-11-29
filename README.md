@@ -1,4 +1,4 @@
-# adbgui -- Android Device Control from Your Desktop
+# adbgui - Android Device Control from Your Desktop
 
 ![Language](https://img.shields.io/badge/Language-C-00599C?logo=c&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)
@@ -9,7 +9,7 @@
 adbgui is a small desktop app that controls Android devices over ADB without
 touching the command line. It scans your network, connects to a device on
 TCP port 5555, installs and uninstalls apps, browses and transfers files,
-reads device information, and reboots the device â€” all from one window.
+reads device information, and reboots the device - all from one window.
 
 It is a single native Windows program written in C (Win32 API, no GTK, no
 Python, no Electron). The whole app is about **334 KB**, and it ships with its
@@ -39,8 +39,8 @@ configure.
 ## About
 
 adbgui is a front-end for the Android Debug Bridge. Any device that exposes
-ADB over TCP â€” Android TV boxes, TV sticks, phones and tablets with wireless
-debugging turned on â€” shows up in its device list, and every button in the app
+ADB over TCP - Android TV boxes, TV sticks, phones and tablets with wireless
+debugging turned on - shows up in its device list, and every button in the app
 is just a well-formed `adb` command with a GUI on top.
 
 The app keeps three things simple:
@@ -58,25 +58,25 @@ Windows 7 or newer, 64-bit.
 
 ## Features
 
-- **Network scan** â€” finds every host on your subnet, marks the ones that have
+- **Network scan** - finds every host on your subnet, marks the ones that have
   ADB open on TCP 5555, and puts them at the top of the list.
-- **ADB Connect** â€” `adb connect IP:5555`, then reads `ro.product.model` and
+- **ADB Connect** - `adb connect IP:5555`, then reads `ro.product.model` and
   shows the device name in the list. Double-clicking a row does the same.
 - **Disconnect** and **`adb devices -l`** built in.
-- **Shell box** â€” run any `adb shell` command on the selected device.
-- **Install APK** â€” file chooser, `adb install -r`.
-- **Installed Apps** â€” list, live filter, "include system apps" toggle,
+- **Shell box** - run any `adb shell` command on the selected device.
+- **Install APK** - file chooser, `adb install -r`.
+- **Installed Apps** - list, live filter, "include system apps" toggle,
   multi-select uninstall (with an automatic `pm uninstall --user 0` fallback
   for system apps), and the version of an app when you double-click it.
-- **Backup APK** â€” copies an installed APK from the device to your PC.
-- **Files** â€” browse device folders, push files (button or drag-and-drop),
+- **Backup APK** - copies an installed APK from the device to your PC.
+- **Files** - browse device folders, push files (button or drag-and-drop),
   pull selected files or a whole folder.
-- **Dashboard** â€” model, Android version, SDK, build, kernel, ABI, CPU cores,
+- **Dashboard** - model, Android version, SDK, build, kernel, ABI, CPU cores,
   CPU temperature, uptime, RAM bar, storage bar, Wi-Fi SSID, interface, IP,
   MAC and screen resolution, refreshed every 4 seconds.
-- **Power menu** â€” reboot, reboot to recovery, reboot to bootloader, power off.
-- **App Tracking** â€” prints the foreground package name whenever it changes.
-- **Dark / light theme** â€” covers the whole window, dialogs and popup menus,
+- **Power menu** - reboot, reboot to recovery, reboot to bootloader, power off.
+- **App Tracking** - prints the foreground package name whenever it changes.
+- **Dark / light theme** - covers the whole window, dialogs and popup menus,
   and is remembered between runs.
 
 ---
@@ -87,10 +87,10 @@ Windows 7 or newer, 64-bit.
 |---|---|
 | Find the subnet | `GetBestRoute()` for the default interface, `GetAdaptersAddresses()` for its IPv4 address and prefix |
 | Wake the hosts | a UDP packet to every address, so Windows fills its ARP cache |
-| Read the host list | `GetIpNetTable()` â€” the ARP cache, no admin rights needed |
+| Read the host list | `GetIpNetTable()` - the ARP cache, no admin rights needed |
 | Detect ADB | non-blocking `connect()` + `WSAPoll()` on TCP 5555, 250 ms timeout |
 | If the ARP cache is empty | the scan probes TCP 5555 on every address of the subnet instead |
-| Run adb | `CreateProcess()` on the bundled `adb.exe` â€” `cmd.exe` is never used, so paths with spaces, `&`, `%` and quotes are safe |
+| Run adb | `CreateProcess()` on the bundled `adb.exe` - `cmd.exe` is never used, so paths with spaces, `&`, `%` and quotes are safe |
 | Parse the output | plain C, no dependencies |
 | The interface | native Win32 controls, owner-drawn buttons, worker threads that post results to the window |
 
@@ -169,7 +169,7 @@ adbgui-win64\
 
 **2. Extract it**
 
-Right-click the ZIP â†’ **Extract All**, or use 7-Zip / WinRAR. Put it anywhere,
+Right-click the ZIP -> **Extract All**, or use 7-Zip / WinRAR. Put it anywhere,
 for example `Documents\adbgui`.
 
 Keep the folder together: `adbgui.exe` uses the `adb.exe` that sits inside
@@ -179,9 +179,9 @@ not delete `platform-tools`.
 **3. Run it**
 
 Double-click **`adbgui.exe`**. No installation, no runtime, no DLLs to
-download â€” the app is a single 334 KB file plus the adb tools it drives.
+download - the app is a single 334 KB file plus the adb tools it drives.
 
-If Windows shows *"Windows protected your PC"*, click **More info â†’ Run
+If Windows shows *"Windows protected your PC"*, click **More info -> Run
 anyway**. That appears because the exe is new and not code-signed yet.
 
 **4. Turn on ADB on the device**
@@ -198,7 +198,7 @@ future release.
 
 ## First run
 
-1. Click **Scan Network**. It takes 5â€“10 seconds on a normal home network. The
+1. Click **Scan Network**. It takes 5-10 seconds on a normal home network. The
    log shows what it found:
 
    ```
@@ -215,28 +215,28 @@ future release.
    **Power** and the **Shell box** all work on that device.
 
 4. Everything the app does is printed in the log pane at the bottom of the
-   window â€” commands, output, errors.
+   window - commands, output, errors.
 
 ---
 
 ## Troubleshooting
 
-- **"adb.exe not found"** â€” the `platform-tools` folder is missing or was
+- **"adb.exe not found"** - the `platform-tools` folder is missing or was
   moved. Put it back next to `adbgui.exe`, or click **Locate ADB...** and pick
   `platform-tools\adb.exe`.
-- **Windows Firewall prompt on the first scan** â€” allow it on **Private
+- **Windows Firewall prompt on the first scan** - allow it on **Private
   networks**. The scan only sends UDP probes and tries TCP 5555 inside your own
   subnet.
-- **The device list stays empty** â€” the device is on another network, or ADB
+- **The device list stays empty** - the device is on another network, or ADB
   over TCP is not enabled on it. The log tells you whether the scan saw hosts
   at all.
-- **"Connect failed"** â€” wrong IP, the device is asleep, or ADB is off. Some
+- **"Connect failed"** - wrong IP, the device is asleep, or ADB is off. Some
   boxes show a confirmation dialog on the device screen; accept it.
-- **"unauthorized" in the log** â€” accept the *"Allow debugging"* dialog on the
+- **"unauthorized" in the log** - accept the *"Allow debugging"* dialog on the
   device, then press **ADB Connect** again.
-- **"Windows protected your PC"** â€” the exe is not code-signed; click
-  **More info â†’ Run anyway**.
-- **Testing inside a VM or under Wine** â€” the scan may see no hosts because
+- **"Windows protected your PC"** - the exe is not code-signed; click
+  **More info -> Run anyway**.
+- **Testing inside a VM or under Wine** - the scan may see no hosts because
   the virtual network hides them. The log will say the ARP cache is empty and
   the app will probe TCP 5555 directly instead.
 
