@@ -1,4 +1,4 @@
-# adbgui â€” Android Device Control from Your Desktop
+# adbgui -- Android Device Control from Your Desktop
 
 ![Language](https://img.shields.io/badge/Language-C-00599C?logo=c&logoColor=white)
 ![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)
