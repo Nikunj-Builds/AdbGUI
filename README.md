@@ -1,7 +1,7 @@
-# AdbGUI - Android Device Control from Your Desktop
+# adbgui - Android Device Control from Your Desktop
 
 ![Language](https://img.shields.io/badge/Language-C-00599C?logo=c&logoColor=white)
-![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)
+![Platform](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux-0078D6?logo=windows&logoColor=white)
 ![GUI](https://img.shields.io/badge/GUI-Win32-1f6feb)
 ![Size](https://img.shields.io/badge/Size-334%20KB-2ea043)
 ![License](https://img.shields.io/badge/License-MIT-yellow)
@@ -52,7 +52,9 @@ The app keeps three things simple:
 3. **One settings file.** Your theme choice and (if you ever need it) the path
    to another `adb.exe` are stored in `%APPDATA%\adbgui\config`.
 
-Windows 7 or newer, 64-bit.
+Windows 7 or newer (64-bit), or any Linux desktop. On Linux the app ships as
+an AppImage with its own adb and GTK libraries, so there is nothing to
+install.
 
 ---
 
@@ -60,6 +62,8 @@ Windows 7 or newer, 64-bit.
 
 - **Network scan** - finds every host on your subnet, marks the ones that have
   ADB open on TCP 5555, and puts them at the top of the list.
+- **Connect by IP** - a device the scan cannot see (direct LAN cable, another
+  subnet, a VM, a VPN) can be reached by typing its IP and pressing Enter.
 - **ADB Connect** - `adb connect IP:5555`, then reads `ro.product.model` and
   shows the device name in the list. Double-clicking a row does the same.
 - **Disconnect** and **`adb devices -l`** built in.
@@ -69,6 +73,8 @@ Windows 7 or newer, 64-bit.
   multi-select uninstall (with an automatic `pm uninstall --user 0` fallback
   for system apps), and the version of an app when you double-click it.
 - **Backup APK** - copies an installed APK from the device to your PC.
+- **Freeze / Unfreeze** - `pm disable-user` / `pm enable`: an app stops running
+  and leaves the launcher, but nothing is deleted, so it can always come back.
 - **Files** - browse device folders, push files (button or drag-and-drop),
   pull selected files or a whole folder.
 - **Dashboard** - model, Android version, SDK, build, kernel, ABI, CPU cores,
@@ -90,6 +96,8 @@ Windows 7 or newer, 64-bit.
 | Read the host list | `GetIpNetTable()` - the ARP cache, no admin rights needed |
 | Detect ADB | non-blocking `connect()` + `WSAPoll()` on TCP 5555, 250 ms timeout |
 | If the ARP cache is empty | the scan probes TCP 5555 on every address of the subnet instead |
+| Connect by IP | `adb connect IP:5555`, added to the list and selected |
+| Freeze an app | `adb shell pm disable-user --user 0 PKG` (`pm enable` to undo) |
 | Run adb | `CreateProcess()` on the bundled `adb.exe` - `cmd.exe` is never used, so paths with spaces, `&`, `%` and quotes are safe |
 | Parse the output | plain C, no dependencies |
 | The interface | native Win32 controls, owner-drawn buttons, worker threads that post results to the window |
@@ -104,13 +112,14 @@ Windows 7 or newer, 64-bit.
 | **ADB Connect** | Connects to the selected device and reads its model name. |
 | **Disconnect** | `adb disconnect` from the selected device. |
 | **Install APK** | Pick an `.apk` and install it with `adb install -r`. |
-| **Installed Apps** | Package list, filter, uninstall, backup APK. |
+| **Installed Apps** | Package list, filter, uninstall, backup APK, freeze/unfreeze. |
 | **ADB devices only** | Hides hosts that do not have ADB open. |
 | **Dark theme** | Switches between the dark and light interface; remembered. |
 | **adb devices -l** | Prints the connected device list into the log. |
 | **Files** | Opens the device file browser. |
 | **Dashboard** | Opens the live device information window. |
 | **Power** | Reboot, reboot to recovery, reboot to bootloader, power off. |
+| **IP field + Connect** | Connects to a device IP typed by hand; Enter works too. |
 | **Locate ADB...** | Points the app at another `adb.exe`, if you have one elsewhere. |
 | **App Tracking** | Prints the foreground package name into the log. |
 | **Shell box + Run** | Runs any `adb shell` command on the selected device. |
@@ -157,7 +166,7 @@ The Windows build lives in `win/`. Every file is plain C:
 
 **1. Download the ZIP**
 
-Download **`adbgui-1.0.0-win64.zip`** from the releases page. Inside is one
+Download **`adbgui-1.0.1-win64.zip`** from the releases page. Inside is one
 folder:
 
 ```
@@ -191,8 +200,36 @@ Wi-Fi / LAN as your PC.
 
 ### Linux
 
-**Coming soon.** A Linux build (AppImage) is in progress and will be added in a
-future release.
+**1. Download the AppImage**
+
+Download the latest **`adbgui-1.x.x-linux-x86_64.AppImage`** from the releases
+page. The `1.x.x` is the version number, for example
+`adbgui-1.0.1-linux-x86_64.AppImage`.
+
+**2. Make it executable**
+
+Open a terminal in the folder where you downloaded it and run:
+
+```bash
+chmod +x adbgui-1.x.x-linux-x86_64.AppImage
+```
+
+**3. Run it**
+
+Double-click the file and choose **Run** (in some file managers you first have
+to allow "Execute" in the file's properties), or start it from a terminal:
+
+```bash
+./adbgui-1.x.x-linux-x86_64.AppImage
+```
+
+The AppImage carries its own `adb` and all the GTK libraries, so nothing has to
+be installed on your system. If your distribution does not have FUSE, run it
+like this instead:
+
+```bash
+./adbgui-1.x.x-linux-x86_64.AppImage --appimage-extract-and-run
+```
 
 ---
 
